@@ -1,0 +1,31 @@
+﻿@implements IDisposable
+
+<h3>Log</h3>
+
+@if(_messages.Count > 0)
+{
+    foreach(string message in _messages)
+    {
+        <p>@message</p>
+    }
+}
+
+@code {
+    List<string> _messages = new();
+
+    protected override void OnInitialized()
+    {
+        Mediator<IncrementCounteMessage>.Instance.Register(OnMessage);
+    }
+
+    private void OnMessage(IncrementCounteMessage message)
+    {
+        _messages.Add(message.Text);
+        StateHasChanged();
+    }
+
+    public void Dispose()
+    {
+        Mediator<IncrementCounteMessage>.Instance.Unregister(OnMessage);
+    }
+}
